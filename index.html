@@ -71,7 +71,7 @@
         /* ASOSIY PANEL */
         #app-section {
             display: none;
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 0 auto;
             background: #fff;
             padding: 25px;
@@ -153,6 +153,15 @@
         th {
             background: #f5f5f5;
         }
+        .total-cell {
+            font-weight: bold;
+            color: #198754;
+        }
+        .grand-total-row td {
+            background: #f8f9fa;
+            font-weight: bold;
+            font-size: 15px;
+        }
         .action-link {
             color: #0000ee;
             cursor: pointer;
@@ -198,8 +207,8 @@
         <input type="text" id="turi" placeholder="Turi (masalan: Yumshoq mebel)" required>
         <input type="text" id="rangi" placeholder="Rangi (masalan: Qora)" required>
         <input type="text" id="materiali" placeholder="Materiali (masalan: Mato)" required>
-        <input type="number" step="0.01" id="narxi" placeholder="Narxi" required>
-        <input type="number" id="soni" placeholder="Soni" required>
+        <input type="number" step="0.01" min="0" id="narxi" placeholder="Narxi" required>
+        <input type="number" min="0" id="soni" placeholder="Soni" required>
         <input type="text" id="ishlab_chiqaruvchi" placeholder="Ishlab chiqaruvchi" required>
         <button type="submit" id="submit-btn">Qo'shish</button>
         <span class="cancel-btn" id="cancel-btn" onclick="resetForm()">Bekor qilish</span>
@@ -216,16 +225,23 @@
                 <th>Materiali</th>
                 <th>Narxi</th>
                 <th>Soni</th>
+                <th>Jami puli</th>
                 <th>Ishlab chiqaruvchi</th>
                 <th>Amallar</th>
             </tr>
         </thead>
         <tbody id="mebellar-body"></tbody>
+        <tfoot>
+            <tr class="grand-total-row">
+                <td colspan="7" style="text-align: right;">Barcha mebellar umumiy summasi:</td>
+                <td id="grand-total" class="total-cell">0.00</td>
+                <td colspan="2"></td>
+            </tr>
+        </tfoot>
     </table>
 </div>
 
 <script>
-    // Boshlang'ich ma'lumotlar (mebel_dokoni bazasidan)
     const defaultData = [
         { id: 1, nomi: "Stol", turi: "Ish stoli", rangi: "Jigarrang", materiali: "Yogoch", narxi: 850000.00, soni: 10, ishlab_chiqaruvchi: "Art Mebel" },
         { id: 2, nomi: "Stul", turi: "Otirgich", rangi: "Qora", materiali: "Metall", narxi: 250000.00, soni: 20, ishlab_chiqaruvchi: "Komfort Mebel" },
@@ -240,7 +256,6 @@
         localStorage.setItem("mebel_dokoni_data", JSON.stringify(mebellar));
     }
 
-    // AUTH TEKSHIRUVI (Login: admin, Parol: 12345)
     function checkAuth() {
         const isLoggedIn = sessionStorage.getItem("mebel_logged_in") === "true";
         document.getElementById("login-section").style.display = isLoggedIn ? "none" : "block";
@@ -270,19 +285,24 @@
         checkAuth();
     }
 
-    // HOLAT XABARI
     function showStatus(msg) {
         const box = document.getElementById("status-box");
         box.innerHTML = "<strong>Holat:</strong> " + msg;
         box.style.display = "block";
     }
 
-    // JADVALNI CHIQARISH
     function renderTable() {
         const tbody = document.getElementById("mebellar-body");
         tbody.innerHTML = "";
 
+        let umumiySumma = 0;
+
         mebellar.forEach(item => {
+            const narxi = Number(item.narxi) || 0;
+            const soni = Number(item.soni) || 0;
+            const rowTotal = narxi * soni;
+            umumiySumma += rowTotal;
+
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${item.id}</td>
@@ -290,8 +310,9 @@
                 <td>${item.turi}</td>
                 <td>${item.rangi}</td>
                 <td>${item.materiali}</td>
-                <td>${Number(item.narxi).toFixed(2)}</td>
-                <td>${item.soni}</td>
+                <td>${narxi.toFixed(2)}</td>
+                <td>${soni}</td>
+                <td class="total-cell">${rowTotal.toFixed(2)}</td>
                 <td>${item.ishlab_chiqaruvchi}</td>
                 <td>
                     <span class="action-link" onclick="editItem(${item.id})">Tahrirlash</span> |
@@ -300,9 +321,10 @@
             `;
             tbody.appendChild(tr);
         });
+
+        document.getElementById("grand-total").textContent = umumiySumma.toFixed(2);
     }
 
-    // QO'SHISH VA TAHRIRLASHNI SAQLASH
     document.getElementById("mebel-form").addEventListener("submit", function (e) {
         e.preventDefault();
 
@@ -335,7 +357,6 @@
         renderTable();
     });
 
-    // TAHRIRLASHGA O'TISH
     function editItem(id) {
         const item = mebellar.find(m => m.id === id);
         if (!item) return;
@@ -354,7 +375,6 @@
         document.getElementById("cancel-btn").style.display = "inline";
     }
 
-    // O'CHIRISH
     function deleteItem(id) {
         if (!confirm("Haqiqatan ham o'chirmoqchimisiz?")) return;
         mebellar = mebellar.filter(m => m.id !== id);
@@ -363,7 +383,6 @@
         showStatus(`ID=${id} mebel muvaffaqiyatli o'chirildi!`);
     }
 
-    // FORMANI TOZALASH
     function resetForm() {
         document.getElementById("mebel-form").reset();
         document.getElementById("edit-id").value = "";
