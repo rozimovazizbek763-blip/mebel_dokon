@@ -3,266 +3,695 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mebel do'koni — Boshqaruv tizimi</title>
+    <title>MebelCRM — Do'kon boshqaruv tizimi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+        }
+
         * {
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        body {
             margin: 0;
-            padding: 20px;
-            background: #f4f6f9;
-            color: #111;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        /* LOGIN OYNASI */
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ========== LOGIN PAGE ========== */
         #login-section {
-            max-width: 360px;
-            margin: 80px auto;
-            background: #fff;
-            padding: 30px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 100%);
         }
-        #login-section h2 {
-            margin-top: 0;
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--surface);
+            padding: 36px 32px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--border);
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .login-subtitle {
             text-align: center;
-            color: #222;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 28px;
         }
-        .input-group {
-            margin-bottom: 15px;
+
+        .form-group {
+            margin-bottom: 16px;
         }
-        .input-group label {
+
+        .form-group label {
             display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 9px 10px;
-            border: 1px solid #bbb;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-        .login-btn {
-            width: 100%;
-            padding: 10px;
-            background: #0d6efd;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .login-btn:hover {
-            background: #0b5ed7;
-        }
-        #login-error {
-            color: #d9534f;
             font-size: 13px;
-            margin-top: 10px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+        }
+
+        .btn-danger-soft {
+            background: #fef2f2;
+            color: var(--danger);
+        }
+
+        .btn-danger-soft:hover {
+            background: #fee2e2;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        #login-error {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
             text-align: center;
+            margin-top: 14px;
             display: none;
         }
 
-        /* ASOSIY PANEL */
+        /* ========== APP DASHBOARD ========== */
         #app-section {
             display: none;
-            max-width: 1150px;
+            max-width: 1280px;
             margin: 0 auto;
-            background: #fff;
-            padding: 25px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+            padding: 24px 20px 48px;
         }
-        .header-bar {
+
+        .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-        }
-        .header-bar h2 {
-            margin: 0;
-        }
-        .logout-btn {
-            padding: 7px 14px;
-            background: #dc3545;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .logout-btn:hover {
-            background: #bb2d3b;
-        }
-        .status {
-            background: #e9f7ec;
-            border: 1px solid #9ad3a6;
-            padding: 12px 15px;
-            margin-bottom: 20px;
-            border-radius: 3px;
-            display: none;
-        }
-        .form-row {
-            display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .brand-title {
+            display: flex;
             align-items: center;
-            margin-bottom: 25px;
+            gap: 12px;
         }
-        .form-row input {
-            padding: 7px 9px;
-            border: 1px solid #aaa;
-            border-radius: 2px;
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .brand-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand-title p {
             font-size: 13px;
-            flex: 1 1 130px;
+            color: var(--muted);
         }
-        .form-row button {
-            padding: 7px 14px;
-            background: #eee;
-            border: 1px solid #888;
-            border-radius: 2px;
-            cursor: pointer;
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .form-row button:hover {
-            background: #e2e2e2;
+
+        /* KPI CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
         }
-        .cancel-btn {
-            color: #dc3545;
-            text-decoration: none;
+
+        .stat-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .icon-blue { background: #eff6ff; color: var(--primary); }
+        .icon-green { background: #ecfdf5; color: var(--success); }
+        .icon-amber { background: #fffbeb; color: var(--warning); }
+        .icon-purple { background: #f5f3ff; color: #7c3aed; }
+
+        .stat-info span {
             font-size: 13px;
-            cursor: pointer;
-            margin-left: 5px;
-            display: none;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 4px;
         }
+
+        .stat-info strong {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* MAIN CARD & TOOLBAR */
+        .panel {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .toolbar {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 360px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 12px 9px 36px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 820px;
         }
+
         th, td {
-            border: 1px solid #ccc;
-            padding: 8px 10px;
+            padding: 14px 16px;
             text-align: left;
+            border-bottom: 1px solid var(--border);
             font-size: 14px;
         }
+
         th {
-            background: #f5f5f5;
+            background: #f8fafc;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
-        .total-cell {
-            font-weight: bold;
-            color: #198754;
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
-        .grand-total-row td {
-            background: #f8f9fa;
-            font-weight: bold;
-            font-size: 15px;
+
+        .product-name {
+            font-weight: 600;
+            color: var(--text);
         }
-        .action-link {
-            color: #0000ee;
+
+        .product-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .price-total {
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: #fff;
+            border-radius: 6px;
             cursor: pointer;
-            text-decoration: underline;
+            font-weight: 700;
+            color: var(--text);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
         }
-        .delete-link {
-            color: #d9534f;
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .edit-btn { background: #eff6ff; color: var(--primary); }
+        .edit-btn:hover { background: var(--primary); color: #fff; }
+
+        .del-btn { background: #fef2f2; color: var(--danger); }
+        .del-btn:hover { background: var(--danger); color: #fff; }
+
+        /* MODAL */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .live-calc {
+            grid-column: span 2;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 12px 14px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* TOAST NOTIFICATION */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 200;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 650px) {
+            .modal-grid { grid-template-columns: 1fr; }
+            .live-calc { grid-column: span 1; }
         }
     </style>
 </head>
 <body>
 
-<!-- 1. TIZIMGA KIRISH (LOGIN) OYNASI -->
-<div id="login-section">
-    <h2>Mebel do'koni — Kirish</h2>
-    <form id="login-form">
-        <div class="input-group">
-            <label for="username">Login</label>
-            <input type="text" id="username" placeholder="Loginni kiriting" required>
+<!-- LOGIN SECTION -->
+<section id="login-section">
+    <div class="login-card">
+        <div class="login-brand">
+            <i class="fa-solid fa-couch"></i> MebelCRM
         </div>
-        <div class="input-group">
-            <label for="password">Parol</label>
-            <input type="password" id="password" placeholder="Parolni kiriting" required>
-        </div>
-        <button type="submit" class="login-btn">Kirish</button>
-        <div id="login-error">Login yoki parol noto'g'ri!</div>
-    </form>
-</div>
-
-<!-- 2. ASOSIY BOSHQARUV PANELI -->
-<div id="app-section">
-    <div class="header-bar">
-        <h2>Mebel do'koni boshqaruvi</h2>
-        <button class="logout-btn" onclick="logout()">Chiqish</button>
+        <p class="login-subtitle">Boshqaruv paneliga kirish uchun ma'lumotlarni kiriting</p>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Login</label>
+                <input type="text" id="username" placeholder="admin" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" placeholder="•••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-right-to-bracket"></i> Tizimga kirish
+            </button>
+            <div id="login-error">Login yoki parol noto'g'ri!</div>
+        </form>
     </div>
+</section>
 
-    <div id="status-box" class="status"></div>
+<!-- DASHBOARD SECTION -->
+<main id="app-section">
+    <header class="topbar">
+        <div class="brand-title">
+            <div class="brand-icon"><i class="fa-solid fa-couch"></i></div>
+            <div>
+                <h1>Mebel Do'koni</h1>
+                <p>Ombor va hisob-kitob boshqaruv tizimi</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn btn-primary" onclick="openModal()">
+                <i class="fa-solid fa-plus"></i> Yangi mebel
+            </button>
+            <button class="btn btn-outline" onclick="logout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Chiqish
+            </button>
+        </div>
+    </header>
 
-    <h3 id="form-title">1. Yangi mebel qo'shish</h3>
-    <form id="mebel-form" class="form-row">
-        <input type="hidden" id="edit-id">
-        <input type="text" id="nomi" placeholder="Nomi (masalan: Kreslo)" required>
-        <input type="text" id="turi" placeholder="Turi (masalan: Yumshoq mebel)" required>
-        <input type="text" id="rangi" placeholder="Rangi (masalan: Qora)" required>
-        <input type="text" id="materiali" placeholder="Materiali (masalan: Mato)" required>
-        <input type="number" step="0.01" min="0" id="narxi" placeholder="Narxi" required>
-        <input type="number" min="0" id="soni" placeholder="Soni" required>
-        <input type="text" id="ishlab_chiqaruvchi" placeholder="Ishlab chiqaruvchi" required>
-        <button type="submit" id="submit-btn">Qo'shish</button>
-        <span class="cancel-btn" id="cancel-btn" onclick="resetForm()">Bekor qilish</span>
-    </form>
+    <!-- KPI STATISTIKA -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon icon-blue"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="stat-info">
+                <span>Mebel turlari</span>
+                <strong id="stat-types">0</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon icon-amber"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div class="stat-info">
+                <span>Ombordagi jami soni</span>
+                <strong id="stat-qty">0 dona</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon icon-purple"><i class="fa-solid fa-tag"></i></div>
+            <div class="stat-info">
+                <span>O'rtacha narx</span>
+                <strong id="stat-avg">0 so'm</strong>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon icon-green"><i class="fa-solid fa-wallet"></i></div>
+            <div class="stat-info">
+                <span>Umumiy tovar qiymati</span>
+                <strong id="stat-total">0 so'm</strong>
+            </div>
+        </div>
+    </section>
 
-    <h3>2. Mebellar ro'yxati</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nomi</th>
-                <th>Turi</th>
-                <th>Rangi</th>
-                <th>Materiali</th>
-                <th>Narxi</th>
-                <th>Soni</th>
-                <th>Jami puli</th>
-                <th>Ishlab chiqaruvchi</th>
-                <th>Amallar</th>
-            </tr>
-        </thead>
-        <tbody id="mebellar-body"></tbody>
-        <tfoot>
-            <tr class="grand-total-row">
-                <td colspan="7" style="text-align: right;">Barcha mebellar umumiy summasi:</td>
-                <td id="grand-total" class="total-cell">0.00</td>
-                <td colspan="2"></td>
-            </tr>
-        </tfoot>
-    </table>
+    <!-- JADVAL VA QIDIRUV -->
+    <section class="panel">
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Nomi, turi yoki ishlab chiqaruvchi bo'yicha qidirish..." oninput="renderTable()">
+            </div>
+            <span id="table-count" style="font-size: 13px; color: var(--muted);">0 ta yozuv</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Mahsulot</th>
+                        <th>Rangi / Materiali</th>
+                        <th>Ishlab chiqaruvchi</th>
+                        <th>Narxi (1 dona)</th>
+                        <th>Soni</th>
+                        <th>Jami summa</th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody id="mebellar-body"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<!-- QO'SHISH / TAHRIRLASH MODALI -->
+<div class="modal-backdrop" id="modal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modal-title">Yangi mebel qo'shish</h3>
+            <button class="icon-action btn-outline" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="mebel-form">
+            <input type="hidden" id="edit-id">
+            <div class="modal-grid">
+                <div class="form-group">
+                    <label>Nomi</label>
+                    <input type="text" id="nomi" placeholder="Masalan: Kreslo" required>
+                </div>
+                <div class="form-group">
+                    <label>Turi</label>
+                    <input type="text" id="turi" placeholder="Masalan: Yumshoq mebel" required>
+                </div>
+                <div class="form-group">
+                    <label>Rangi</label>
+                    <input type="text" id="rangi" placeholder="Masalan: Qora" required>
+                </div>
+                <div class="form-group">
+                    <label>Materiali</label>
+                    <input type="text" id="materiali" placeholder="Masalan: Mato" required>
+                </div>
+                <div class="form-group">
+                    <label>Ishlab chiqaruvchi</label>
+                    <input type="text" id="ishlab_chiqaruvchi" placeholder="Masalan: Art Mebel" required>
+                </div>
+                <div class="form-group">
+                    <label>Soni (dona)</label>
+                    <input type="number" id="soni" min="0" value="1" required oninput="updateLiveCalc()">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>1 dona narxi (so'm)</label>
+                    <input type="number" id="narxi" min="0" step="1000" placeholder="850000" required oninput="updateLiveCalc()">
+                </div>
+                <div class="live-calc">
+                    <span>Hisoblangan jami summa:</span>
+                    <span id="live-total">0 so'm</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Bekor qilish</button>
+                <button type="submit" class="btn btn-primary" id="save-btn">Saqlash</button>
+            </div>
+        </form>
+    </div>
 </div>
+
+<div id="toast"></div>
 
 <script>
     const defaultData = [
-        { id: 1, nomi: "Stol", turi: "Ish stoli", rangi: "Jigarrang", materiali: "Yogoch", narxi: 850000.00, soni: 10, ishlab_chiqaruvchi: "Art Mebel" },
-        { id: 2, nomi: "Stul", turi: "Otirgich", rangi: "Qora", materiali: "Metall", narxi: 250000.00, soni: 20, ishlab_chiqaruvchi: "Komfort Mebel" },
-        { id: 3, nomi: "Shkaf", turi: "Kiyim shkafi", rangi: "Oq", materiali: "MDF", narxi: 2000000.00, soni: 10, ishlab_chiqaruvchi: "Ideal Mebel" },
-        { id: 4, nomi: "Divan", turi: "Yumshoq mebel", rangi: "Kulrang", materiali: "Mato", narxi: 3200000.00, soni: 4, ishlab_chiqaruvchi: "Lux Mebel" },
-        { id: 5, nomi: "Krovat", turi: "Yotoq mebeli", rangi: "Oq", materiali: "Yogoch", narxi: 2000000.00, soni: 6, ishlab_chiqaruvchi: "Orzu Mebel" }
+        { id: 1, nomi: "Stol", turi: "Ish stoli", rangi: "Jigarrang", materiali: "Yog'och", narxi: 850000, soni: 10, ishlab_chiqaruvchi: "Art Mebel" },
+        { id: 2, nomi: "Stul", turi: "O'tirgich", rangi: "Qora", materiali: "Metall", narxi: 250000, soni: 20, ishlab_chiqaruvchi: "Komfort Mebel" },
+        { id: 3, nomi: "Shkaf", turi: "Kiyim shkafi", rangi: "Oq", materiali: "MDF", narxi: 2000000, soni: 10, ishlab_chiqaruvchi: "Ideal Mebel" },
+        { id: 4, nomi: "Divan", turi: "Yumshoq mebel", rangi: "Kulrang", materiali: "Mato", narxi: 3200000, soni: 4, ishlab_chiqaruvchi: "Lux Mebel" },
+        { id: 5, nomi: "Krovat", turi: "Yotoq mebeli", rangi: "Oq", materiali: "Yog'och", narxi: 2000000, soni: 6, ishlab_chiqaruvchi: "Orzu Mebel" }
     ];
 
     let mebellar = JSON.parse(localStorage.getItem("mebel_dokoni_data")) || defaultData;
+
+    // Pul formatlash: 850000 -> "850 000 so'm"
+    function formatMoney(num) {
+        return new Intl.NumberFormat("ru-RU").format(Math.round(num)) + " so'm";
+    }
 
     function saveData() {
         localStorage.setItem("mebel_dokoni_data", JSON.stringify(mebellar));
     }
 
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    // AUTH
     function checkAuth() {
         const isLoggedIn = sessionStorage.getItem("mebel_logged_in") === "true";
-        document.getElementById("login-section").style.display = isLoggedIn ? "none" : "block";
+        document.getElementById("login-section").style.display = isLoggedIn ? "none" : "flex";
         document.getElementById("app-section").style.display = isLoggedIn ? "block" : "none";
-        if (isLoggedIn) {
-            renderTable();
-        }
+        if (isLoggedIn) renderTable();
     }
 
     document.getElementById("login-form").addEventListener("submit", function (e) {
@@ -285,110 +714,151 @@
         checkAuth();
     }
 
-    function showStatus(msg) {
-        const box = document.getElementById("status-box");
-        box.innerHTML = "<strong>Holat:</strong> " + msg;
-        box.style.display = "block";
+    // KPI STATISTIKANI YANGILASH
+    function updateStats(list) {
+        const totalQty = list.reduce((sum, item) => sum + Number(item.soni), 0);
+        const totalVal = list.reduce((sum, item) => sum + (Number(item.narxi) * Number(item.soni)), 0);
+        const avgPrice = list.length ? list.reduce((sum, item) => sum + Number(item.narxi), 0) / list.length : 0;
+
+        document.getElementById("stat-types").textContent = list.length + " xil";
+        document.getElementById("stat-qty").textContent = totalQty + " dona";
+        document.getElementById("stat-avg").textContent = formatMoney(avgPrice);
+        document.getElementById("stat-total").textContent = formatMoney(totalVal);
     }
 
+    // JADVALNI CHIQARISH
     function renderTable() {
+        const query = document.getElementById("search-input").value.toLowerCase().trim();
+        const filtered = mebellar.filter(item =>
+            item.nomi.toLowerCase().includes(query) ||
+            item.turi.toLowerCase().includes(query) ||
+            item.ishlab_chiqaruvchi.toLowerCase().includes(query)
+        );
+
         const tbody = document.getElementById("mebellar-body");
         tbody.innerHTML = "";
 
-        let umumiySumma = 0;
-
-        mebellar.forEach(item => {
-            const narxi = Number(item.narxi) || 0;
-            const soni = Number(item.soni) || 0;
-            const rowTotal = narxi * soni;
-            umumiySumma += rowTotal;
-
+        filtered.forEach(item => {
+            const rowTotal = Number(item.narxi) * Number(item.soni);
             const tr = document.createElement("tr");
             tr.innerHTML = `
-                <td>${item.id}</td>
-                <td>${item.nomi}</td>
-                <td>${item.turi}</td>
-                <td>${item.rangi}</td>
-                <td>${item.materiali}</td>
-                <td>${narxi.toFixed(2)}</td>
-                <td>${soni}</td>
-                <td class="total-cell">${rowTotal.toFixed(2)}</td>
-                <td>${item.ishlab_chiqaruvchi}</td>
+                <td>#${item.id}</td>
                 <td>
-                    <span class="action-link" onclick="editItem(${item.id})">Tahrirlash</span> |
-                    <span class="action-link delete-link" onclick="deleteItem(${item.id})">O'chirish</span>
+                    <div class="product-name">${item.nomi}</div>
+                    <div class="product-sub">${item.turi}</div>
+                </td>
+                <td><span class="badge">${item.rangi} • ${item.materiali}</span></td>
+                <td>${item.ishlab_chiqaruvchi}</td>
+                <td>${formatMoney(item.narxi)}</td>
+                <td>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.soni}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                    </div>
+                </td>
+                <td class="price-total">${formatMoney(rowTotal)}</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="icon-action edit-btn" title="Tahrirlash" onclick="openModal(${item.id})">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button class="icon-action del-btn" title="O'chirish" onclick="deleteItem(${item.id})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
                 </td>
             `;
             tbody.appendChild(tr);
         });
 
-        document.getElementById("grand-total").textContent = umumiySumma.toFixed(2);
+        document.getElementById("table-count").textContent = `${filtered.length} ta yozuv`;
+        updateStats(filtered);
+    }
+
+    // SONNI TEZKOR +/- QILISH
+    function changeQty(id, delta) {
+        const item = mebellar.find(m => m.id === id);
+        if (!item) return;
+        const newQty = Number(item.soni) + delta;
+        if (newQty < 0) return;
+        item.soni = newQty;
+        saveData();
+        renderTable();
+    }
+
+    // MODAL
+    function updateLiveCalc() {
+        const narxi = parseFloat(document.getElementById("narxi").value) || 0;
+        const soni = parseInt(document.getElementById("soni").value, 10) || 0;
+        document.getElementById("live-total").textContent = formatMoney(narxi * soni);
+    }
+
+    function openModal(id = null) {
+        const modal = document.getElementById("modal");
+        document.getElementById("mebel-form").reset();
+        document.getElementById("edit-id").value = "";
+
+        if (id) {
+            const item = mebellar.find(m => m.id === id);
+            if (!item) return;
+            document.getElementById("modal-title").textContent = `Mebelni tahrirlash (#${item.id})`;
+            document.getElementById("edit-id").value = item.id;
+            document.getElementById("nomi").value = item.nomi;
+            document.getElementById("turi").value = item.turi;
+            document.getElementById("rangi").value = item.rangi;
+            document.getElementById("materiali").value = item.materiali;
+            document.getElementById("ishlab_chiqaruvchi").value = item.ishlab_chiqaruvchi;
+            document.getElementById("narxi").value = item.narxi;
+            document.getElementById("soni").value = item.soni;
+        } else {
+            document.getElementById("modal-title").textContent = "Yangi mebel qo'shish";
+        }
+
+        updateLiveCalc();
+        modal.classList.add("open");
+    }
+
+    function closeModal() {
+        document.getElementById("modal").classList.remove("open");
     }
 
     document.getElementById("mebel-form").addEventListener("submit", function (e) {
         e.preventDefault();
-
         const editId = document.getElementById("edit-id").value;
-        const newItem = {
+        const payload = {
             nomi: document.getElementById("nomi").value.trim(),
             turi: document.getElementById("turi").value.trim(),
             rangi: document.getElementById("rangi").value.trim(),
             materiali: document.getElementById("materiali").value.trim(),
+            ishlab_chiqaruvchi: document.getElementById("ishlab_chiqaruvchi").value.trim(),
             narxi: parseFloat(document.getElementById("narxi").value),
-            soni: parseInt(document.getElementById("soni").value, 10),
-            ishlab_chiqaruvchi: document.getElementById("ishlab_chiqaruvchi").value.trim()
+            soni: parseInt(document.getElementById("soni").value, 10)
         };
 
         if (editId) {
-            const idNum = parseInt(editId, 10);
-            const idx = mebellar.findIndex(m => m.id === idNum);
+            const idx = mebellar.findIndex(m => m.id === Number(editId));
             if (idx !== -1) {
-                mebellar[idx] = { id: idNum, ...newItem };
-                showStatus(`ID=${idNum} mebel ma'lumotlari muvaffaqiyatli yangilandi!`);
+                mebellar[idx] = { id: Number(editId), ...payload };
+                showToast(`#${editId} mebel yangilandi`);
             }
         } else {
-            const nextId = mebellar.length > 0 ? Math.max(...mebellar.map(m => m.id)) + 1 : 1;
-            mebellar.push({ id: nextId, ...newItem });
-            showStatus("Yangi mebel muvaffaqiyatli qo'shildi!");
+            const nextId = mebellar.length ? Math.max(...mebellar.map(m => m.id)) + 1 : 1;
+            mebellar.push({ id: nextId, ...payload });
+            showToast("Yangi mebel qo'shildi");
         }
 
         saveData();
-        resetForm();
+        closeModal();
         renderTable();
     });
 
-    function editItem(id) {
-        const item = mebellar.find(m => m.id === id);
-        if (!item) return;
-
-        document.getElementById("edit-id").value = item.id;
-        document.getElementById("nomi").value = item.nomi;
-        document.getElementById("turi").value = item.turi;
-        document.getElementById("rangi").value = item.rangi;
-        document.getElementById("materiali").value = item.materiali;
-        document.getElementById("narxi").value = item.narxi;
-        document.getElementById("soni").value = item.soni;
-        document.getElementById("ishlab_chiqaruvchi").value = item.ishlab_chiqaruvchi;
-
-        document.getElementById("form-title").textContent = `1. Mebelni tahrirlash (ID=${item.id})`;
-        document.getElementById("submit-btn").textContent = "Saqlash";
-        document.getElementById("cancel-btn").style.display = "inline";
-    }
-
     function deleteItem(id) {
-        if (!confirm("Haqiqatan ham o'chirmoqchimisiz?")) return;
+        if (!confirm(`#${id} mebelni o'chirishni tasdiqlaysizmi?`)) return;
         mebellar = mebellar.filter(m => m.id !== id);
         saveData();
         renderTable();
-        showStatus(`ID=${id} mebel muvaffaqiyatli o'chirildi!`);
-    }
-
-    function resetForm() {
-        document.getElementById("mebel-form").reset();
-        document.getElementById("edit-id").value = "";
-        document.getElementById("form-title").textContent = "1. Yangi mebel qo'shish";
-        document.getElementById("submit-btn").textContent = "Qo'shish";
-        document.getElementById("cancel-btn").style.display = "none";
+        showToast(`#${id} mebel o'chirildi`);
     }
 
     checkAuth();
