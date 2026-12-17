@@ -467,3 +467,145 @@
     </script>
 </body>
 </html>
+
+
+<!-- ... existing code ... -->
+<body class="min-h-screen bg-gray-50 text-gray-900">
+    <!-- Kirish oynasi (Login Screen) -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white border border-gray-300 rounded-md shadow-sm p-6">
+            <h1 class="text-lg font-bold text-gray-900 text-center mb-1">Mebel do'koni — Tizimga kirish</h1>
+            <p class="text-xs text-gray-500 text-center mb-5">Boshqaruv paneliga kirish uchun ma'lumotlarni kiriting</p>
+
+            <div id="loginError" class="hidden mb-4 px-3 py-2 rounded-sm border border-red-300 bg-red-50 text-red-700 text-sm" role="alert">
+                Login yoki parol noto'g'ri!
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
+                <div>
+                    <label for="loginInput" class="block text-sm font-medium text-gray-700 mb-1">Login</label>
+                    <input
+                        type="text"
+                        id="loginInput"
+                        placeholder="Loginni kiriting"
+                        required
+                        autocomplete="username"
+                        class="w-full px-3 py-2 text-sm border border-gray-400 rounded-sm bg-white focus:outline-none focus:border-blue-600"
+                    >
+                </div>
+
+                <div>
+                    <label for="passwordInput" class="block text-sm font-medium text-gray-700 mb-1">Parol</label>
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Parolni kiriting"
+                        required
+                        autocomplete="current-password"
+                        class="w-full px-3 py-2 text-sm border border-gray-400 rounded-sm bg-white focus:outline-none focus:border-blue-600"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full py-2 text-sm font-semibold bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white rounded-sm cursor-pointer transition-colors"
+                >
+                    Kirish
+                </button>
+            </form>
+
+            <p class="mt-4 pt-3 border-t border-gray-200 text-xs text-gray-500 text-center">
+                Standart kirish: login: <strong class="text-gray-700">admin</strong>, parol: <strong class="text-gray-700">12345</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Asosiy boshqaruv paneli (Login'dan keyin ochiladi) -->
+    <div id="dashboardApp" class="hidden min-h-screen bg-white p-4 sm:p-6">
+        <div class="max-w-7xl mx-auto">
+            <!-- Sarlavha va Chiqish tugmasi -->
+            <header class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-gray-300">
+                <h1 class="text-lg font-bold text-gray-900">Mebel do'koni boshqaruv paneli</h1>
+                <button
+                    type="button"
+                    onclick="handleLogout()"
+                    class="px-3.5 py-1.5 text-sm font-medium bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-900 border border-gray-400 rounded-sm cursor-pointer"
+                >
+                    Chiqish
+                </button>
+            </header>
+
+            <!-- Holat (status) xabari paneli -->
+<!-- ... existing code ... -->
+                    <tbody id="furnitureTableBody">
+                        <!-- JavaScript orqali to'ldiriladi -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        </div>
+    </div>
+
+    <!-- Tasdiqlash modal oynasi (confirm o'rniga) -->
+<!-- ... existing code ... -->
+    <script>
+        const STORAGE_KEY = "mebel_dokoni_items_v1";
+        const AUTH_KEY = "mebel_dokoni_logged_in";
+        const DEFAULT_LOGIN = "admin";
+        const DEFAULT_PASSWORD = "12345";
+        let pendingDeleteId = null;
+
+        // Login holatini tekshirish va kerakli ekranni ko'rsatish
+        function updateAuthView() {
+            const isLoggedIn = sessionStorage.getItem(AUTH_KEY) === "true";
+            const loginScreen = document.getElementById("loginScreen");
+            const dashboardApp = document.getElementById("dashboardApp");
+
+            if (isLoggedIn) {
+                loginScreen.classList.add("hidden");
+                dashboardApp.classList.remove("hidden");
+                renderTable();
+            } else {
+                dashboardApp.classList.add("hidden");
+                loginScreen.classList.remove("hidden");
+                document.getElementById("loginInput").focus();
+            }
+        }
+
+        // Kirish formasini tekshirish
+        function handleLogin(event) {
+            event.preventDefault();
+            const loginVal = document.getElementById("loginInput").value.trim();
+            const passVal = document.getElementById("passwordInput").value;
+            const errorEl = document.getElementById("loginError");
+
+            if (loginVal === DEFAULT_LOGIN && passVal === DEFAULT_PASSWORD) {
+                sessionStorage.setItem(AUTH_KEY, "true");
+                errorEl.classList.add("hidden");
+                document.getElementById("loginForm").reset();
+                updateAuthView();
+            } else {
+                errorEl.classList.remove("hidden");
+                document.getElementById("passwordInput").value = "";
+                document.getElementById("passwordInput").focus();
+            }
+        }
+
+        // Tizimdan chiqish
+        function handleLogout() {
+            sessionStorage.removeItem(AUTH_KEY);
+            cancelEdit();
+            hideStatus();
+            document.getElementById("loginError").classList.add("hidden");
+            updateAuthView();
+        }
+
+        // Boshlang'ich mebellar ro'yxati
+<!-- ... existing code ... -->
+        // Sahifa yuklanganda kirish holatini tekshirish
+        window.addEventListener("DOMContentLoaded", () => {
+            updateAuthView();
+        });
+    </script>
+</body>
+</html>
